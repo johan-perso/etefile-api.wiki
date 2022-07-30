@@ -1,1 +1,3 @@
-en dev
+EteFile est une alternative à l'API d'[HiberFile](https://github.com/HiberFile/HiberAPI) en utilisant un fonctionnement similaire pour une meilleure compatibilité. Comparé à l'API originale, Firebase est utilisé pour l'hébergement des fichiers et de la base de données.
+
+[HiberCLI](https://github.com/johan-perso/hibercli) est compatible avec l'API d'EteFile, et un fork du site d'[HiberFile](https://github.com/HiberFile/hiberfile) pour supporter EteFile est prévu.
