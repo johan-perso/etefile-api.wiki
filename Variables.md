@@ -12,7 +12,7 @@ Certaines variables d'environnements peuvent être définis pour utiliser EteFil
 
 Ces valeurs doivent être remplies pour qu'EteFile sache quels sont les informations sur votre projet Firebase.
 
-Pour comprendre comment les définir, lisez la page du [wiki](https://github.com/johan-perso/etefile/wiki/H%C3%A9berger) pour héberger EteFile vous-même.
+Pour comprendre comment les définir, lisez la page du [wiki](https://github.com/johan-perso/etefile-api/wiki/H%C3%A9berger) pour héberger EteFile vous-même.
 
 #### Compte utilisateur
 
