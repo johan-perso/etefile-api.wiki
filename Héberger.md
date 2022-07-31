@@ -71,7 +71,7 @@ service firebase.storage {
 
 **Modifier les règles Firestore Database**
 
-Rendez-vous dans l'onglet "Firestore Database" puis dans l'onglet "Rules", copier-coller le code suivant : 
+Rendez-vous dans l'onglet "Firestore Database" puis dans l'onglet "Rules", copier-coller le code suivant puis cliquer sur "Publier" : 
 ```
 rules_version = '2';
 service cloud.firestore {
@@ -83,6 +83,7 @@ service cloud.firestore {
 }
 ```
 
+![Modifier les règles de sécurité](https://firebasestorage.googleapis.com/v0/b/storage-bf183.appspot.com/o/etefileapi-illustrations%2FdefineDatabaseRules.jpg?alt=media)
 
 **Régler les CORS**
 
@@ -100,3 +101,16 @@ service cloud.firestore {
 
 5. Pour finir, utiliser la commande `gsutil cors set cors.json <l'url du bucket, trouvé dans la première étape>`
 
+**Configurer les variables d'environnements :**
+
+> Pour terminer, vous aurez besoin de remplir certaines informations dans les variables d'environnements.
+
+> [Sur Vercel](https://firebasestorage.googleapis.com/v0/b/storage-bf183.appspot.com/o/etefileapi-illustrations%2FvercelEnv.jpg?alt=media), allez dans les paramètres de votre projet puis cliquer sur "Environment Variables".
+
+> Sinon, vous pouvez renommer le fichier [.env.example](https://github.com/johan-perso/etefile-api/blob/main/.env.example) en .env dans vos fichiers et le remplir.
+
+Remplissez les variables `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_DATABASE_URL`, `FIREBASE_ID_PROJECT`, `FIREBASE_STORAGE_BUCKET` par les informations d'identification de votre projet obtenu dans la 2ème étape.
+
+Remplissez également `USER_EMAIL` et `USER_PASSWORD` par les informations du compte utilisateur créé dans la 3ème étape. Les informations sur le compte administrateur (obtenus à la même étape) peuvent être remplis via les variables `ADMIN_EMAIL` et `ADMIN_PASSWORD`.
+
+Si vous souhaitez rendre votre instance de l'API privée (avec une connexion par les informations du compte utilisateur) vous pouvez définir la variable `ETEFILE_CONNECTION_REQUIRED_TO_UPLOAD` avec la valeur `true`.
