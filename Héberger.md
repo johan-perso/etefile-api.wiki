@@ -1,8 +1,6 @@
 > Le terme "StickStorage" dans les captures d'écrans est incorrecte, j'avais juste pas envie de les refaire car flemme
 
-## Configurer Firebase
-
-**Créer un nouveau projet Firebase**
+#### Créer un nouveau projet Firebase
 
 > Si vous souhaiter utiliser un projet déjà existant, vous pouvez ignorer cette partie.
 
@@ -14,7 +12,7 @@
 
 3. Cliquer sur Continuer et patienter pendant que votre projet se créer.
 
-**Obtenir les informations d'identifications**
+#### Obtenir les informations d'identifications
 
 1. Vous aurez maintenant besoin de configurer votre projet pour l'ajouter à une "application", celle-ci vous donnera accès aux informations d'identifications de votre projet.
 
@@ -27,7 +25,7 @@
 4. Noter les informations d'identification commençant par "apiKey: ", "authDomain: ", "databaseURL: ", "projectId: " et "storageBucket: ", vous en aurez besoin plus tard
 ![Récupérer les informations](https://firebasestorage.googleapis.com/v0/b/storage-bf183.appspot.com/o/stickstorage-illustrations%2Ffirebase%2FcopyCredentials.jpg?alt=media)
 
-**Créé des comptes**
+#### Créé des comptes
 
 1. Allez sur la page "Authentication" depuis le menu déroulant à gauche puis cliquer sur "Configurer un mode de connexion"
 ![Allez sur la page](https://firebasestorage.googleapis.com/v0/b/storage-bf183.appspot.com/o/etefileapi-illustrations%2Fconfigure.jpg?alt=media)
@@ -45,9 +43,9 @@
 5. Vous aurez ensuite besoin de l'UID utilisateur du compte que vous venez de créer. Notez aussi cette information.
 ![Copier l'UID](https://firebasestorage.googleapis.com/v0/b/storage-bf183.appspot.com/o/etefileapi-illustrations%2FcopyAdminId.jpg?alt=media)
 
-**Modifier les règles Storage**
+#### Modifier les règles Storage
 
-Rendez vous dans l'onglet "Storage" puis dans l'onglet "Rules", copier-coller le code suivant : 
+Rendez-vous dans l'onglet "Storage" puis dans l'onglet "Rules", copier-coller le code suivant : 
 ```
 rules_version = '2';
 service firebase.storage {
@@ -69,7 +67,7 @@ service firebase.storage {
 
 ![Modifier les règles de sécurité](https://firebasestorage.googleapis.com/v0/b/storage-bf183.appspot.com/o/etefileapi-illustrations%2FdefineStorageRules.jpg?alt=media)
 
-**Modifier les règles Firestore Database**
+#### Modifier les règles Firestore Database
 
 Rendez-vous dans l'onglet "Firestore Database" puis dans l'onglet "Rules", copier-coller le code suivant puis cliquer sur "Publier" : 
 ```
@@ -85,7 +83,7 @@ service cloud.firestore {
 
 ![Modifier les règles de sécurité](https://firebasestorage.googleapis.com/v0/b/storage-bf183.appspot.com/o/etefileapi-illustrations%2FdefineDatabaseRules.jpg?alt=media)
 
-**Régler les CORS**
+#### Régler les CORS
 
 > Modifer les CORS permettra à n'importe quel site (y compris le votre) de pouvoir intégrer et accéder à vos fichiers en utilisant leur URL.
 
@@ -101,7 +99,7 @@ service cloud.firestore {
 
 5. Pour finir, utiliser la commande `gsutil cors set cors.json <l'url du bucket, trouvé dans la première étape>`
 
-**Configurer les variables d'environnements :**
+#### Configurer les variables d'environnements
 
 > Pour terminer, vous aurez besoin de remplir certaines informations dans les variables d'environnements.
 
