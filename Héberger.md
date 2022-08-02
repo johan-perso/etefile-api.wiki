@@ -49,21 +49,23 @@ Rendez-vous dans l'onglet "Storage" puis dans l'onglet "Rules", copier-coller le
 ```
 rules_version = '2';
 service firebase.storage {
-  match /b/{bucket}/o {
-	match /{allPaths=**} {
-		// Autoriser la lecture dans n'importe quelle dossier
-		allow read;
+	match /b/{bucket}/o {
+		match /{allPaths=**} {
+			// Autoriser la lecture dans n'importe quelle dossier
+			allow read;
 
-		// Autoriser l'écriture dans le dossier etefile
-		match /etefile/{fileId} {
-			// Mais l'autoriser uniquement si le fichier n'existait pas avant, et qu'il fait moins de 4000 MB
-			// SAUF si on est admin et qu'on veut définir une valeur vide (suppression)
-			allow write: if (resource == null && request.resource.size < 4000 * 1024 * 1024) || (request.resource == null && request.auth.uid == "<uid du compte administrateur, obtenu a la précédente partie>");
+			// Autoriser l'écriture dans le dossier etefile
+			match /etefile/{fileId} {
+				// Mais l'autoriser uniquement si le fichier n'existait pas avant, et qu'il fait moins de 4000 MB
+				// SAUF si on est admin et qu'on veut définir une valeur vide (suppression)
+				allow write: if (resource.metadata.uploaded == 'false' && request.resource.size < 4000 * 1024 * 1024) || request.auth.uid == "<uid du compte administrateur, obtenu a la précédente partie>";
+			}
 		}
 	}
-  }
 }
 ```
+
+*(le contenu de l'image n'est pas à jour)*
 
 ![Modifier les règles de sécurité](https://firebasestorage.googleapis.com/v0/b/storage-bf183.appspot.com/o/etefileapi-illustrations%2FdefineStorageRules.jpg?alt=media)
 
