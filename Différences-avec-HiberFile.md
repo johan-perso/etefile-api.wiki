@@ -36,7 +36,7 @@ Après avoir créé un fichier (POST /files/create), vous devrez l'upload vers l
 * Firebase ne renvoie pas des erreurs très user-friendly (un peu trop de "Permission denied" par exemple)
 
 
-### GET /accounts/<id>/files
+### GET /accounts/\<id>/files
 
 * C'est déjà le cas sur HiberFile mais bon à savoir : l'identifiant ne change rien aux données retournées, les fichiers resteront ceux de votre compte dans tout les cas
 * Aussi le cas sur HiberFile, mais pas indiqué dans la documentation : vous devez utiliser l'header `authorization` avec votre token pour accéder à la liste
@@ -50,18 +50,18 @@ Après avoir créé un fichier (POST /files/create), vous devrez l'upload vers l
 * EteFile retourne aussi l'adresse email (`email`) du compte et la date d'expiration (`expiresIn`) dans la réponse
 
 
-### GET /accounts/<id>/webhooks
+### GET /accounts/\<id>/webhooks
 
 * Cette fonctionnalité n'a pas encore été implémenté, et retournera toujours la même réponse, même si déconnecté
 
 
-### GET /files/<id>
+### GET /files/\<id>
 
 * Affiche des informations sur un fichier par son identifiant
 * Comparé à HiberFile, EteFile retourne les informations même si le lien n'a pas été envoyé vers les serveurs de Firebase
 * EteFile envoie également la date de création du lien : `created`
 
 
-### POST /files/<id>/finish
+### POST /files/\<id>/finish
 
 * Cet endpoint n'existe pas dans EteFile
