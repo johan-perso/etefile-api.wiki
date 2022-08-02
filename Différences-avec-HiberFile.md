@@ -4,7 +4,7 @@ Certains éléments d'EteFile sont différents que ceux disponibles dans HiberFi
 
 * Les messages d'erreurs sont bien différents que ceux donnés par l'API d'HiberFile
 * En cas d'erreur, HiberFile retourne `error: true` dans le body, dans le cas contraire, `error: false` est retourné
-* Pour une meilleure compatibilité entre EteFile et HiberFile, il est recommandé (dans certaines situations) d'utiliser le code HTTP des erreurs plutôt qu'observer le body
+* Pour une meilleure compatibilité entre EteFile et HiberFile, il est recommandé (dans certaines situations) d'utiliser le code HTTP des erreurs plutôt qu'observer la réponse
 
 
 ### Expiration des tokens de compte
@@ -43,6 +43,11 @@ Après avoir créé un fichier (POST /files/create), vous devrez l'upload vers l
 * Sur EteFile, vous pouvez aussi utiliser `email` et `password` dans le body pour vous connecter
 * EteFile retourne également le lien de téléchargement direct du fichier : `downloadUrl`
 * Vous pouvez aussi utiliser cet endpoint avec POST (certaines librairies telles que fetch empêche l'utilisation d'un body dans un GET)
+
+
+### POST /accounts/login
+
+* EteFile retourne aussi l'adresse email (`email`) du compte et la date d'expiration (`expiresIn`) dans la réponse
 
 
 ### GET /accounts/<id>/webhooks
