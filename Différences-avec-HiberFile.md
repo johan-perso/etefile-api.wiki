@@ -47,7 +47,7 @@ Après avoir créé un fichier (POST /files/create), vous devrez l'upload vers l
 
 ### POST /accounts/login
 
-* EteFile retourne aussi l'adresse email (`email`) du compte et la date d'expiration (`expiresIn`) dans la réponse
+* EteFile retourne aussi l'adresse email (`email`) du compte et la date d'expiration du token (`expiresIn`) dans la réponse
 
 
 ### GET /accounts/\<id>/webhooks
