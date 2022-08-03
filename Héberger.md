@@ -1,3 +1,5 @@
+> Notez que ces instructions s'appliquent pour l'hébergement de l'API. Si vous souhaitez héberger le site d'HiberFile, un [fork a été créé](https://github.com/johan-perso/etefile-web) pour vous le permettre.
+
 > Le terme "StickStorage" dans les captures d'écrans est incorrecte, j'avais juste pas envie de les refaire car flemme
 
 #### Créer un nouveau projet Firebase
